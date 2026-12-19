@@ -1,250 +1,260 @@
 <!DOCTYPE html>
 <html lang="es-UY">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#352416">
-<meta name="robots" content="noindex, nofollow">
-<title>Amigo Invisible 2026 · Los Azpi</title>
-<style>
-  :root {
-    --gold: #f2d59a;
-    --ivory: #fff6df;
-    --wine: #982f2c;
-    --green: #1a3023;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    isolation: isolate;
-    color: var(--ivory);
-    background: #2e2117;
-    font-family: Georgia, "Times New Roman", serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background: linear-gradient(120deg, #160f0990, #130d09c4), url("./foto.png") center / cover no-repeat;
-    filter: blur(5px);
-    transform: scale(1.025);
-  }
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(ellipse, transparent 5%, #1a120d7c 100%);
-    pointer-events: none;
-  }
-  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-  .layout {
-    position: relative;
-    z-index: 2;
-    width: min(92%, 1420px);
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
-    gap: clamp(24px, 4vw, 62px);
-    align-items: center;
-    padding: clamp(20px, 3vw, 42px) 0;
-    margin: auto;
-  }
-  .artwork {
-    margin: 0;
-    overflow: hidden;
-    position: relative;
-    border: 1px solid #d4af68;
-    border-radius: 5px;
-    background: #392718;
-    box-shadow: 0 15px 60px #0009, 0 0 0 4px #d3b47428;
-  }
-  .banner, .garland {
-    width: 100%;
-    background: url("./foto.png") no-repeat;
-    background-size: 100% auto;
-    pointer-events: none;
-  }
-  .banner { aspect-ratio: 1024 / 181; background-position: center top; }
-  .garland { aspect-ratio: 1024 / 174; background-position: center bottom; }
-  .photo {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    padding: 0;
-    background: #30271c;
-    border-top: 1px solid #bf9850;
-    border-bottom: 1px solid #bf9850;
-  }
-  .photo img { width: 100%; height: auto; display: block; }
-  .mobile-caption { display: none; }
-  .result {
-    position: relative;
-    text-align: center;
-    min-width: 0;
-    outline: none;
-  }
-  .card {
-    background: radial-gradient(ellipse at 50% 0%, #354c36, #172b20 72%);
-    border: 1px solid #cfa667;
-    border-radius: 14px;
-    padding: clamp(35px, 5vw, 64px) clamp(24px, 4vw, 52px);
-    box-shadow: 0 0 0 5px #d3b4741c, 0 20px 58px #0007;
-    position: relative;
-    overflow: hidden;
-  }
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: 9px;
-    border: 1px solid #d8ba706e;
-    border-radius: 9px;
-    pointer-events: none;
-  }
-  .eyebrow { margin: 0 0 23px; font: 600 clamp(11px, 1.2vw, 13px)/1.5 Arial, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-  .ornament { display: flex; align-items: center; gap: 10px; justify-content: center; color: var(--gold); margin: 0 auto 21px; max-width: 180px; }
-  .ornament::before, .ornament::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #9e7c44); }
-  .ornament::after { transform: rotate(180deg); }
-  .ornament span { font-size: 18px; }
-  .greeting { color: #fff3d2; font-size: clamp(29px, 3.3vw, 49px); font-weight: 400; line-height: 1.08; margin: 0 0 16px; overflow-wrap:anywhere; }
-  .prompt { margin: 0; color: #e9d6b6; font-family: Arial, sans-serif; font-size: clamp(14px, 1.45vw, 17px); line-height: 1.6; }
-  .receiver {
-    overflow-wrap: anywhere;
-    margin: 23px 0 19px;
-    background: radial-gradient(ellipse at 50% 0%, #fffaf0, #eddbb4);
-    color: var(--wine);
-    box-shadow: inset 0 0 0 3px #b895572e, 0 5px 15px #0003;
-    border: 1px solid #d3ad62;
-    border-radius: 6px;
-    padding: 21px 13px 23px;
-    font-weight: 700;
-    font-size: clamp(32px, 3.7vw, 58px);
-    line-height: 1.1;
-    letter-spacing: -.035em;
-  }
-  .hint { color: #eacb96; margin: 21px 0 0; font: 14px/1.5 Arial,sans-serif; }
-  .footer { margin: 20px 0 0; color: #e9d0a4; font-style: italic; font-size: 17px; }
-  .snow { position: fixed; z-index: 1; inset: 0; pointer-events: none; overflow: hidden; }
-  .snow span { position: absolute; top: -12px; width: var(--size); height: var(--size); border-radius: 50%; background: #fff7e2; box-shadow: 0 0 7px #fff4c5; opacity: var(--opacity); animation: snowfall var(--speed) linear infinite; animation-delay: var(--delay); }
-  @keyframes snowfall { from { transform: translate3d(0,-3vh,0); } to { transform: translate3d(40px,105vh,0); } }
-  .is-revealed .card { animation: emerge .65s ease both; }
-  @keyframes emerge { from { opacity: .4; transform: translateY(12px) scale(.985); } to { opacity:1; transform:none; } }
-  @media (max-width: 760px) {
-    body { justify-content: flex-start; background: #302117; }
-    body::before, body::after { display: none; }
-    .layout {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      width: min(100%, 540px);
-      padding: 0 0 max(22px, env(safe-area-inset-bottom));
-      margin: 0 auto;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#332218">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Amigo Invisible 2026 · Los Azpi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --gold: #eacb88;
+      --cream: #fff4da;
+      --red: #842e25;
+      --brown: #382419;
+      --green: #294332;
     }
-    .artwork {
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      background: url("./foto1.png") center / 100% 100% no-repeat;
-      border: 0;
-      border-radius: 0;
-      box-shadow: 0 8px 25px #0005;
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: #231910 radial-gradient(ellipse at 50% 5%, #55402a 0, #231910 72%);
+      color: var(--cream);
+      font-family: Georgia, 'Times New Roman', serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    [hidden] { display: none !important; }
+    .poster {
+      isolation: isolate;
+      position: relative;
+      width: min(100%, 900px);
       container-type: inline-size;
-    }
-    .banner, .garland { display: none; }
-    .photo {
-      position: absolute;
-      left: 5.15%;
-      top: 13.7%;
-      width: 89.7%;
-      height: 38.3%;
-      padding: 0;
-      border: 1px solid #a98852;
-      background: #362b1c;
+      margin-inline: auto;
       overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 30%, #b9874930, transparent 65%),
+        repeating-linear-gradient(0deg, #160d0800 0px, #160d0800 74px, #140b0829 76px, #ffffff05 79px),
+        linear-gradient(100deg, #2c1d15, #513622 52%, #2c1d15);
+      box-shadow: 0 0 50px #0009;
+      text-align: center;
     }
-    .photo img { width: 100%; height: 100%; object-fit: contain; }
-    .mobile-caption {
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: clamp(6px, 1.6cqw, 13px);
+      z-index: 4;
+      border: 1px solid #dfb97965;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .garland, .gifts {
+      background-image: url("./foto1.png");
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+      width: 100%;
+      pointer-events: none;
+    }
+    .garland {
+      aspect-ratio: 1024 / 210;
+      background-position: center top;
+      mask-image: linear-gradient(#000 0%, #000 78%, transparent 100%);
+    }
+    .hero {
+      position: relative;
+      display: block;
+      z-index: 3;
+      padding: 0;
+    }
+    header { padding: 2px 12px clamp(12px, 2.8cqw, 24px); position: relative; z-index: 1; }
+    .family {
+      color: var(--gold);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(10px, 2.1cqw, 15px);
+      font-weight: 600;
+      letter-spacing: .23em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    h1 {
+      color: #fff1cc;
+      font-size: clamp(30px, 8.6cqw, 68px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      text-shadow: 0 2px 8px #0009;
+      margin: 0;
+    }
+    .photo {
+      position: relative;
+      z-index: 4;
+      margin: 0 clamp(7px, 2.3cqw, 20px);
+      padding: clamp(2px, .45cqw, 4px);
+      border: 1px solid #d8b46d;
+      box-shadow: 0 5px 16px #120a0660;
+      background: #b58b42;
+    }
+    .photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4240 / 2832;
+      object-fit: contain;
+      background: #49331d;
+    }
+    .scroll-cta {
       display: flex;
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      z-index: 6;
       flex-direction: column;
       align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      padding: 4px 8px 3px;
+      color: #fff1d0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(10px, 1.75cqw, 13px);
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .scroll-label {
+      display: block;
+      padding: 6px 12px;
+      background: #2e201be8;
+      border: 1px solid #eacb885c;
+      border-radius: 999px;
+      text-shadow: 0 1px 3px #130a04;
+      box-shadow: 0 2px 9px #0005;
+    }
+    .scroll-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+    .scroll-arrow {
+      width: clamp(34px, 5.6cqw, 46px);
+      height: clamp(34px, 5.6cqw, 46px);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid #f2d697;
+      background: #644929f5;
+      box-shadow: 0 3px 14px #100b08a0;
+      animation: beckon 1.7s ease-in-out infinite;
+    }
+    .scroll-arrow::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      margin-top: -5px;
+      border-right: 2px solid #fff1cd;
+      border-bottom: 2px solid #fff1cd;
+      transform: rotate(45deg);
+    }
+    @keyframes beckon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+    .reveal {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      padding: 0 0 max(12px, env(safe-area-inset-bottom));
+      scroll-margin-top: 8px;
+      outline: none;
+    }
+    .reveal .garland { opacity: .92; }
+    .reveal.is-revealed .message { animation: arrive .75s ease both; }
+    @keyframes arrive { from { opacity: .35; transform: translateY(15px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .message {
+      position: relative;
+      z-index: 2;
+      margin: clamp(10px, 2.5cqw, 22px) clamp(14px, 5.7cqw, 52px) 0;
+      padding: clamp(24px, 4.6cqw, 43px) clamp(12px, 3.5cqw, 32px);
+      color: #432b1c;
+      background:
+        radial-gradient(ellipse at 50% 35%, #fffbef, #f4e3bd 100%);
+      border: 1px solid #e1bc78;
+      box-shadow: 0 7px 18px #130c0955, inset 0 0 0 4px #c9a16a28;
+      border-radius: 4px;
+    }
+    .message:before, .message:after {
+      content: "✦";
       position: absolute;
-      z-index: 3;
-      top: 60%;
-      left: 14%;
-      width: 72%;
-      text-align: center;
-      color: #fff2da;
-      text-shadow: 0 2px 5px #2a150b, 0 0 7px #241609;
+      top: 8px;
+      color: #ad8545;
+      font-size: 12px;
     }
-    .mobile-year { text-transform: uppercase; font: 700 10px/1.3 Arial,sans-serif; font-size: clamp(9px,2.45cqw,13px); letter-spacing: .17em; margin: 0 0 4px; color: #ffdf9e; }
-    .mobile-hello { font-size: clamp(20px,6.1cqw,32px); font-weight: 700; margin: 0; line-height: 1.1; overflow-wrap: anywhere; }
-    .scroll-cta {
-      display: flex; align-items: center; flex-direction: column; gap: 4px;
-      color: #fff0ca; background: transparent; border: 0; cursor: pointer;
-      padding: 7px 3px 0; font: 700 10px/1.25 Arial,sans-serif;
-      font-size: clamp(9px,2.55cqw,13px); text-transform: uppercase; letter-spacing: .08em;
-      text-shadow: 0 2px 5px #21160f;
+    .message:before { left: 10px; }
+    .message:after { right: 10px; }
+    .greeting { font-size: clamp(24px, 5.4cqw, 46px); font-weight: 400; line-height: 1.25; margin: 0 0 8px; overflow-wrap: anywhere; }
+    .prompt { font-family: Arial, Helvetica, sans-serif; font-size: clamp(14px, 2.6cqw, 20px); color: #665341; margin: 0 0 8px; line-height: 1.4; }
+    .receiver { font-size: clamp(33px, 8.6cqw, 72px); line-height: 1.07; letter-spacing: -.045em; color: var(--red); font-weight: bold; margin: 0; overflow-wrap: anywhere; }
+    .divider { display: flex; align-items: center; justify-content: center; gap: 9px; color: #a17d43; margin: clamp(13px, 3cqw, 25px) auto clamp(8px, 2.2cqw, 18px); width: 68%; }
+    .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: #d0aa6b; }
+    .hint { font-family: Arial, Helvetica, sans-serif; font-size: clamp(12px, 2.15cqw, 17px); color: var(--green); line-height: 1.45; margin: 0; }
+    .gifts {
+      aspect-ratio: 1024 / 365;
+      background-position: center 79%;
+      margin-top: -6px;
+      mask-image: linear-gradient(transparent 0%, #000 19%, #000 88%, transparent 100%);
     }
-    .arrow { width: 24px; height: 24px; border: 1px solid #f3d7a0ab; background: #5b3d2590; border-radius: 50%; display: grid; place-items: center; animation: bounce 1.8s ease-in-out infinite; }
-    .arrow::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border-bottom: 2px solid #fff3d1; border-right: 2px solid #fff3d1; transform: rotate(45deg); }
-    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-    .scroll-cta:focus-visible { outline: 2px solid #ffdda0; outline-offset: 4px; border-radius: 4px; }
-    .result { width: 100%; margin: -17px 0 0; padding: 0 16px; z-index: 4; scroll-margin-top: 12px; }
-    .card { padding: 27px 20px 28px; border-radius: 11px; }
-    .eyebrow { margin-bottom: 13px; font-size: 11px; }
-    .ornament { margin-bottom: 15px; max-width: 125px; }
-    .greeting { font-size: 32px; margin-bottom: 9px; }
-    .prompt { font-size: 15px; }
-    .receiver { font-size: clamp(35px,9cqw,48px); margin: 17px 0 12px; padding: 18px 11px; }
-    .hint { margin-top: 16px; font-size: 13px; }
-    .footer { margin-top: 18px; font-size: 15px; }
-    .snow { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .snow { display: none; }
-    .arrow, .is-revealed .card { animation: none; }
-  }
-</style>
+    .bottom { color: #e6cf9d; font-style: italic; font-size: clamp(14px, 2.4cqw, 21px); padding: 0 16px clamp(16px, 3.5cqw, 28px); margin: 0; }
+    .snow { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+    .snow span { position: absolute; top: -20px; width: var(--size); height: var(--size); border-radius: 50%; background: #fff6de; box-shadow: 0 0 6px #fff4cb; opacity: var(--opacity); animation: fall var(--duration) linear infinite; animation-delay: var(--delay); }
+    @keyframes fall { from { transform: translate3d(0, -2vh, 0); } to { transform: translate3d(18px, 220vh, 0); } }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } .scroll-arrow, .reveal.is-revealed .message { animation: none; } }
+    @media (min-width: 800px) {
+      .poster {
+        width: min(94%, 900px, max(660px, 100svh));
+      }
+    }
+    @media (max-width: 380px) {
+      .family { letter-spacing: .15em; }
+      .scroll-label { padding: 5px 8px; }
+      .scroll-cta { gap: 2px; }
+      .greeting { line-height: 1.2; }
+    }
+  </style>
 </head>
 <body>
-  <h1 class="sr-only">Amigo Invisible Navidad 2026 · Los Azpi</h1>
-  <main class="layout">
-    <figure class="artwork" aria-label="Postal navideña de Los Azpi">
-      <div class="banner" aria-hidden="true"></div>
-      <div class="photo">
-        <img src="./foto.jpg" width="4240" height="2832" alt="Foto de la familia Los Azpi">
-      </div>
+  <main class="poster">
+    <section class="hero" aria-labelledby="title">
       <div class="garland" aria-hidden="true"></div>
-      <div class="mobile-caption">
-        <p class="mobile-year">Los Azpi · Navidad 2026</p>
-        <p class="mobile-hello" id="hello">¡Feliz Navidad!</p>
-        <button class="scroll-cta" id="scroll-cta" type="button" aria-controls="result" hidden>Deslizá para descubrir<span class="arrow" aria-hidden="true"></span></button>
-      </div>
-    </figure>
-    <section class="result" id="result" tabindex="-1" aria-live="polite" aria-atomic="true">
-      <div class="card">
-        <p class="eyebrow">Los Azpi · Navidad 2026</p>
-        <div class="ornament" aria-hidden="true"><span>✦</span></div>
+      <header>
+        <p class="family">Los Azpi · Navidad 2026</p>
+        <h1 id="title">Amigo Invisible</h1>
+      </header>
+      <figure class="photo">
+        <img src="./foto.jpg" width="4240" height="2832" alt="Foto de la familia Los Azpi">
+        <button class="scroll-cta" id="scroll-cta" type="button" aria-controls="reveal" hidden>
+          <span class="scroll-label">Deslizá para descubrir</span>
+          <span class="scroll-arrow" aria-hidden="true"></span>
+        </button>
+      </figure>
+    </section>
+
+    <section class="reveal" id="reveal" tabindex="-1" aria-label="Tu amigo invisible">
+      <div class="garland" aria-hidden="true"></div>
+      <div class="message" aria-live="polite" aria-atomic="true">
         <h2 class="greeting" id="giver">¡Feliz Navidad!</h2>
         <p class="prompt" id="prompt">Abrí tu enlace personalizado para descubrir a quién te toca regalarle.</p>
         <p class="receiver" id="receiver" hidden></p>
+        <div class="divider" aria-hidden="true">✦</div>
         <p class="hint" id="hint" hidden>Guardá el secreto hasta Navidad.</p>
       </div>
-      <p class="footer">¡Feliz Navidad, familia!</p>
+      <div class="gifts" aria-hidden="true"></div>
+      <p class="bottom">¡Feliz Navidad, familia!</p>
     </section>
+    <div class="snow" id="snow" aria-hidden="true"></div>
   </main>
-  <div class="snow" id="snow" aria-hidden="true"></div>
-<script>
-  // Las asignaciones y los enlaces son los mismos de la versión anterior.
-  const data = {
+  <script>
+    // Sorteo definitivo 2026.
+    const data = {
   "ina": {
     "giver": "Ina",
     "receiver": "Jose Foderé"
@@ -358,53 +368,78 @@
     "receiver": "Lolo"
   }
 };
-  const aliases = { joaquin: "joaquinfernandez" };
-  const $ = id => document.getElementById(id);
-  function readKey() {
-    try {
-      return decodeURIComponent(window.location.hash.slice(1)).normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g,"");
-    } catch { return ""; }
-  }
-  function showAssignment() {
-    const raw = readKey();
-    const key = Object.prototype.hasOwnProperty.call(aliases, raw) ? aliases[raw] : raw;
-    const valid = Object.prototype.hasOwnProperty.call(data, key);
-    const hello = valid ? "¡Hola, " + data[key].giver + "!" : window.location.hash.length > 1 ? "Enlace no válido" : "¡Feliz Navidad!";
-    $("hello").textContent = hello;
-    $("giver").textContent = hello;
-    $("prompt").textContent = valid ? "Este año te toca regalarle a…" : "Abrí tu enlace personalizado para descubrir a quién te toca regalarle.";
-    $("receiver").textContent = valid ? data[key].receiver : "";
-    $("receiver").hidden = !valid;
-    $("hint").hidden = !valid;
-    $("scroll-cta").hidden = !valid;
-  }
-  showAssignment();
-  window.addEventListener("hashchange", () => { showAssignment(); window.scrollTo({top:0,behavior:"instant"}); });
-  $("scroll-cta").addEventListener("click", () => {
-    $("result").focus({preventScroll:true});
-    $("result").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
-  });
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        $("result").classList.add("is-revealed");
-        observer.disconnect();
+
+    function readKey() {
+      try {
+        return decodeURIComponent(window.location.hash.slice(1))
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase().replace(/[^a-z0-9]/g, "");
+      } catch {
+        return "";
       }
-    },{threshold:.25});
-    observer.observe($("result"));
-  }
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for(let i=0; i<28; i++){
-      const flake=document.createElement("span");
-      flake.style.left=(i*67%100)+"%";
-      flake.style.setProperty("--size",(2+i%5)+"px");
-      flake.style.setProperty("--opacity",String(.18+(i%4)*.10));
-      flake.style.setProperty("--speed",(10+i%9)+"s");
-      flake.style.setProperty("--delay",(-i*1.43)+"s");
-      $("snow").appendChild(flake);
     }
-  }
-</script>
+
+    // Alias para los nombres largos y para enlaces utilizados anteriormente.
+    const aliases = { joaquin: "joaquinfernandez" };
+
+    function showAssignment() {
+      const raw = readKey();
+      const key = Object.prototype.hasOwnProperty.call(aliases, raw) ? aliases[raw] : raw;
+      const valid = Object.prototype.hasOwnProperty.call(data, key);
+      const giver = document.getElementById("giver");
+      const prompt = document.getElementById("prompt");
+      const receiver = document.getElementById("receiver");
+      const hint = document.getElementById("hint");
+      const scrollCta = document.getElementById("scroll-cta");
+
+      if (valid) {
+        giver.textContent = "¡Hola, " + data[key].giver + "!";
+        prompt.textContent = "Este año te toca regalarle a…";
+        receiver.textContent = data[key].receiver;
+      } else {
+        giver.textContent = window.location.hash.length > 1 ? "Este enlace no es válido" : "¡Feliz Navidad!";
+        prompt.textContent = "Abrí tu enlace personalizado para descubrir a quién te toca regalarle.";
+        receiver.textContent = "";
+      }
+      receiver.hidden = !valid;
+      hint.hidden = !valid;
+      scrollCta.hidden = !valid;
+    }
+    showAssignment();
+    window.addEventListener("hashchange", () => {
+      showAssignment();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+    document.getElementById("scroll-cta").addEventListener("click", () => {
+      const reveal = document.getElementById("reveal");
+      reveal.focus({ preventScroll: true });
+      reveal.querySelector(".message").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    });
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const reveal = document.getElementById("reveal");
+      const message = reveal.querySelector(".message");
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          reveal.classList.add("is-revealed");
+          observer.disconnect();
+        }
+      }, { threshold: 0.35 });
+      observer.observe(message);
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const snow = document.getElementById("snow");
+      for (let i = 0; i < 15; i++) {
+        const flake = document.createElement("span");
+        flake.style.left = (i * 67 % 100) + "%";
+        flake.style.setProperty("--size", (2 + i % 3) + "px");
+        flake.style.setProperty("--opacity", String(.20 + (i % 4) * .10));
+        flake.style.setProperty("--duration", (10 + i % 7) + "s");
+        flake.style.setProperty("--delay", (-i * 1.57) + "s");
+        snow.appendChild(flake);
+      }
+    }
+  </script>
 </body>
 </html>
